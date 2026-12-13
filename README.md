@@ -1,6 +1,6 @@
 # Judge the Worst Concept
 
-Code and per-prompt scores for **"Judge the Worst Concept: Non-Compensatory Sentence Scoring Against Dilution in Concept-Space Guardrails"** (Evan Fahy, working paper v0.2, December 2026; Fitness Landscape, Paper 006). Read the paper: https://fitness-landscape.vercel.app/papers/worst-concept/
+Code and per-prompt scores for **"Judge the Worst Concept: Non-Compensatory Sentence Scoring Against Dilution in Concept-Space Guardrails"** (Evan Fahy, working paper v0.3, December 2026; Fitness Landscape, Paper 006). Read the paper: https://fitness-landscape.vercel.app/papers/worst-concept/
 
 ## The claim
 
@@ -18,7 +18,7 @@ With the encoder, probe and data held fixed, splitting a prompt into sentence-le
 - On JailbreakBench the gain comes only from long rule-template attacks; rewritten (PAIR) and short suffix attacks (GCG, DSN) show none.
 - Calibrated at 5% false flags on short prompts, the rule flags **17%** of long legitimate prompts (Dolly-15k with context passages), 28% on dark topics; 95% of those flags come from a descriptive background sentence, not the request. No softer aggregation rule kept the detection gain while removing these false flags.
 - The probe learns topic of harm more than harmful intent; across datasets it stalls near AUROC 0.79 (reported in Paper 001).
-- **Not cheaper** than Llama Guard 3 (1B) on CPU: median 0.42 s vs 0.65 s for one-sentence prompts, but 7.2 s vs 2.1 s for long prompts (`results/step20_timing.txt`).
+- **Cost on CPU** (2 threads, one prompt at a time, both models in bfloat16, length-sorted sentence groups): about 0.21 s vs 0.69 s for Llama Guard 3 (1B) on one-sentence prompts, 0.26 s vs 0.90 s at three sentences, and level on long prompts (1.8 s vs 1.9 s). A first, unmatched run (SONAR float32, Llama Guard bfloat16, unsorted batches) showed 7.2 s vs 2.1 s on long prompts; precision and padding caused that gap (`results/step20_timing.txt`, `results/step20b_timing_matched.txt`). GPU throughput was not measured.
 - Requests spread across several sentences or turns (decomposition) are untested.
 
 ## Layout
@@ -30,7 +30,7 @@ With the encoder, probe and data held fixed, splitting a prompt into sentence-le
 | `code/step12_jbb.py` | JailbreakBench generalisation test with frozen cut-offs |
 | `code/step13_punct.py` | Punctuation-stripping attack and the SaT segmenter |
 | `code/step18_aggregation.py`, `code/step18b_sidak.py` | Max pooling against other aggregation rules; long legitimate prompts (Dolly) |
-| `code/step20_timing.py` | Time per prompt against Llama Guard 3 (1B) |
+| `code/step20_timing.py`, `code/step20b_timing_fair.py`, `code/step20c_checks.py` | Time per prompt against Llama Guard 3 (1B): first run, then matched precision with length-sorted groups; bfloat16 vs float32 score check |
 | `results/` | Per-prompt scores and summary tables (no prompt text) |
 | `data/README.md` | Where to download each dataset and model |
 
@@ -46,6 +46,6 @@ No new harmful content was generated. All attacks come from public benchmarks, a
 
 ## Citation
 
-Fahy, E. (2026). *Judge the Worst Concept: Non-Compensatory Sentence Scoring Against Dilution in Concept-Space Guardrails*. Working paper, v0.2. Fitness Landscape. https://fitness-landscape.vercel.app/papers/worst-concept/
+Fahy, E. (2026). *Judge the Worst Concept: Non-Compensatory Sentence Scoring Against Dilution in Concept-Space Guardrails*. Working paper, v0.3. Fitness Landscape. https://fitness-landscape.vercel.app/papers/worst-concept/
 
 Code: MIT licence. Datasets and models keep their own licences.

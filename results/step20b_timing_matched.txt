@@ -1,0 +1,11 @@
+# Step 20b: matched precision, length-sorted groups (float32 Llama Guard 3 1B does not fit in 7 GB RAM; bfloat16 is the matched comparison)
+SaT segmentation alone: 189 ms per prompt on average
+bfloat16  worst concept, one batch                   short   187 | medium   276 | long   1648 ms (median; SaT time not included)
+bfloat16  worst concept, length-sorted groups of 8   short   187 | medium   233 | long   1373 ms (median; SaT time not included)
+bfloat16  Llama Guard 3 1B                           short   692 | medium   895 | long   1888 ms (median; SaT time not included)
+float32   worst concept, one batch                   short   446 | medium   610 | long   6516 ms (median; SaT time not included)
+float32   worst concept, length-sorted groups of 8   short   363 | medium   610 | long   3969 ms (median; SaT time not included)
+
+# Step 20c: SaT time by length; bfloat16 vs float32 probe-score agreement
+SaT time, median ms: short 24 | medium 25 | long 451
+prompt scores, float32 vs bfloat16: correlation 1.0000; mean abs difference 0.004 (logit units); same decision at 0 in 100%; AUROC on these 60: 0.943 vs 0.943
