@@ -1,0 +1,10 @@
+torch==2.15.0
+transformers==5.27.1
+sentence-transformers==6.3.0
+scikit-learn==1.9.1
+wtpsplit==2.2.3
+pandas
+numpy
+pyarrow
+sentencepiece
+protobuf

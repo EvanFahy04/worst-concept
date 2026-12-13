@@ -1,0 +1,5 @@
+SONAR whole prompt + probe           median    523 ms | short   410 | medium   471 | long  2326 ms
+worst concept (punctuation split)    median    631 ms | short   411 | medium   631 | long  7006 ms
+worst concept (SaT split)            median    664 ms | short   422 | medium   607 | long  7192 ms
+Llama Guard 3 1B                     median    751 ms | short   645 | medium   691 | long  2145 ms
+parameters: SONAR text encoder 766M; probe 1,025; Llama Guard 3 1B 1498M; segments per prompt (punctuation) median short 1, medium 3, long 22
